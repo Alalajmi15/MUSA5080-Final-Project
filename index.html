@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Tao Lang">
+<meta name="author" content="Lang Tao">
 <meta name="author" content="Alhaylam Alajmi">
 <meta name="author" content="Rutong Chen">
 
@@ -2182,8 +2182,12 @@ vertical-align: -.125em;
   <li><a href="#executive-summary" id="toc-executive-summary" class="nav-link active" data-scroll-target="#executive-summary">Executive Summary</a></li>
   <li><a href="#project-overview" id="toc-project-overview" class="nav-link" data-scroll-target="#project-overview">Project Overview</a></li>
   <li><a href="#key-findings" id="toc-key-findings" class="nav-link" data-scroll-target="#key-findings">Key Findings</a></li>
+  <li><a href="#policy-recommendations" id="toc-policy-recommendations" class="nav-link" data-scroll-target="#policy-recommendations">Policy Recommendations</a></li>
+  <li><a href="#data-sources" id="toc-data-sources" class="nav-link" data-scroll-target="#data-sources">Data Sources</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
   <li><a href="#reproducibility" id="toc-reproducibility" class="nav-link" data-scroll-target="#reproducibility">Reproducibility</a></li>
-  <li><a href="#team" id="toc-team" class="nav-link" data-scroll-target="#team">Team</a></li>
+  <li><a href="#team-contributions" id="toc-team-contributions" class="nav-link" data-scroll-target="#team-contributions">Team Contributions</a></li>
+  <li><a href="#academic-information" id="toc-academic-information" class="nav-link" data-scroll-target="#academic-information">Academic Information</a></li>
   </ul>
 </nav>
 </div>
@@ -2194,7 +2198,7 @@ vertical-align: -.125em;
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Predicting Severe Traffic Crashes in Philadelphia</h1>
-<p class="subtitle lead">MUSA 5080 - Final Project - Fall 2026</p>
+<p class="subtitle lead">MUSA 5080 - Final Challenge - Fall 2026</p>
 </div>
 
 
@@ -2204,7 +2208,7 @@ vertical-align: -.125em;
     <div>
     <div class="quarto-title-meta-heading">Authors</div>
     <div class="quarto-title-meta-contents">
-             <p>Tao Lang </p>
+             <p>Lang Tao </p>
              <p>Alhaylam Alajmi </p>
              <p>Rutong Chen </p>
           </div>
@@ -2221,34 +2225,63 @@ vertical-align: -.125em;
 
 <section id="executive-summary" class="level2">
 <h2 class="anchored" data-anchor-id="executive-summary">Executive Summary</h2>
-<p>Philadelphia can improve road safety planning by using predictive models to identify census tracts where higher numbers of severe traffic crashes are expected.</p>
-<p>This project evaluates five forecasting approaches across 384 census tracts using historical crash records, demographic characteristics, and spatial information.</p>
-<p>The selected Combined Poisson model reduced RMSE by 21.3% and MAE by 10.1% compared to the historical baseline on the held-out 2024 dataset.</p>
-<p>These findings suggest that predictive modeling can support more informed infrastructure investment and road safety prioritization. However, model predictions should complement, rather than replace, local safety assessments and professional judgment.</p>
+<section id="what-changes-if-the-city-adopts-this-model" class="level3">
+<h3 class="anchored" data-anchor-id="what-changes-if-the-city-adopts-this-model">What Changes if the City Adopts This Model?</h3>
+<p>The Office of Transportation, Infrastructure, and Sustainability (OTIS) and the Vision Zero program could use this model to identify census tracts that may require additional road safety attention.</p>
+<p>We recommend using the model to support the selection of 50 census tracts, approximately 13% of the city, for road safety audits and quick-build infrastructure improvements once the required annual data become available.</p>
+<p>The model should not be used to determine locations for automated traffic enforcement or speed cameras.</p>
+</section>
+<section id="model-performance" class="level3">
+<h3 class="anchored" data-anchor-id="model-performance">Model Performance</h3>
+<p>This project evaluates five forecasting approaches across 384 Philadelphia census tracts using historical crash records, demographic characteristics, and spatial information.</p>
+<p>The selected Combined Poisson model uses historical severe crash counts, population density, road density, income, poverty, and a no-residents indicator.</p>
+<p>On the held-out 2024 dataset, the model achieved an MAE of 0.937 and an RMSE of 1.225.</p>
+<p>Compared to the historical baseline, MAE decreased by 10.1%, while RMSE decreased by 21.3%.</p>
+</section>
+<section id="what-the-model-cannot-do-yet" class="level3">
+<h3 class="anchored" data-anchor-id="what-the-model-cannot-do-yet">What the Model Cannot Do Yet</h3>
+<p>Although the model improves the prediction of severe crash counts, it does not outperform the historical baseline in identifying the highest-priority census tracts.</p>
+<p>When selecting 50 census tracts, the Combined Poisson model identifies 24 of the 53 tracts that experienced three or more severe crashes in 2024, compared to 27 identified by the historical baseline.</p>
+<p>Annual crash counts remain noisy, and traffic-volume data are not included in the model.</p>
+</section>
+<section id="who-wins-and-who-loses" class="level3">
+<h3 class="anchored" data-anchor-id="who-wins-and-who-loses">Who Wins and Who Loses?</h3>
+<p>The model shifts attention toward higher-poverty census tracts, potentially directing road safety investments toward communities with fewer resources.</p>
+<p>However, some high-crash tracts in lower-poverty areas, including parts of Center City, may be overlooked.</p>
+<p>If the model were used for enforcement rather than infrastructure investment, majority-Hispanic and majority-Black census tracts would carry a disproportionate share of false alarms.</p>
+</section>
+<section id="our-recommendation" class="level3">
+<h3 class="anchored" data-anchor-id="our-recommendation">Our Recommendation</h3>
+<p>The model should be used as a screening tool rather than an automatic allocation formula.</p>
+<p>Its predictions should be combined with the Vision Zero High Injury Network, multi-year crash history, local safety assessments, and professional judgment.</p>
+</section>
 </section>
 <section id="project-overview" class="level2">
 <h2 class="anchored" data-anchor-id="project-overview">Project Overview</h2>
-<p>The project is organized into three main components covering data preparation, predictive modeling, and policy analysis.</p>
+<p>The project is organized into three components covering data preparation, predictive modeling, fairness, and policy recommendations.</p>
 <section id="part-a---data-preparation-and-exploratory-analysis" class="level3">
 <h3 class="anchored" data-anchor-id="part-a---data-preparation-and-exploratory-analysis">Part A - Data Preparation and Exploratory Analysis</h3>
-<p><strong>Tao Lang</strong></p>
-<p>Data collection, cleaning, feature engineering, and exploratory spatial analysis.</p>
-<p><a href="part_a.html">View Part A</a></p>
+<p><strong>Lang Tao</strong></p>
+<p>Data collection, cleaning, spatial joins, feature engineering, and exploratory analysis.</p>
+<p><a href="part_a.html">View Part A - Data Preparation and Exploratory Analysis</a></p>
 </section>
 <section id="part-b---predictive-modeling-and-validation" class="level3">
 <h3 class="anchored" data-anchor-id="part-b---predictive-modeling-and-validation">Part B - Predictive Modeling and Validation</h3>
 <p><strong>Alhaylam Alajmi</strong></p>
-<p>Poisson regression, temporal validation, model comparison, spatial residual analysis, and final model evaluation.</p>
-<p><a href="part_b_modeling.html">View Part B</a></p>
+<p>Historical baseline, four Poisson regression models, temporal validation, model performance comparison, spatial residual analysis, Moran’s I, and final evaluation using held-out 2024 data.</p>
+<p><a href="part_b_modeling.html">View Part B - Predictive Modeling and Validation</a></p>
 </section>
-<section id="part-c---policy-implications-and-error-analysis" class="level3">
-<h3 class="anchored" data-anchor-id="part-c---policy-implications-and-error-analysis">Part C - Policy Implications and Error Analysis</h3>
+<section id="part-c---fairness-policy-and-communication" class="level3">
+<h3 class="anchored" data-anchor-id="part-c---fairness-policy-and-communication">Part C - Fairness, Policy and Communication</h3>
 <p><strong>Rutong Chen</strong></p>
-<p>Policy implications, distribution of prediction errors, limitations, and recommended safeguards.</p>
+<p>Decision framing, threshold analysis, fairness and error analysis, Local Moran’s I, policy recommendations, and limitations.</p>
+<p><a href="part_c_fairness_policy.html">View Part C - Fairness, Policy and Communication</a></p>
 </section>
 </section>
 <section id="key-findings" class="level2">
 <h2 class="anchored" data-anchor-id="key-findings">Key Findings</h2>
+<section id="predictive-performance" class="level3">
+<h3 class="anchored" data-anchor-id="predictive-performance">Predictive Performance</h3>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -2270,43 +2303,175 @@ vertical-align: -.125em;
 <td style="text-align: right;">Combined Poisson</td>
 </tr>
 <tr class="even">
-<td>Final test year</td>
-<td style="text-align: right;">2024</td>
+<td>Training period</td>
+<td style="text-align: right;">2021-2022</td>
 </tr>
 <tr class="odd">
+<td>Validation year</td>
+<td style="text-align: right;">2023</td>
+</tr>
+<tr class="even">
+<td>Final training period</td>
+<td style="text-align: right;">2021-2023</td>
+</tr>
+<tr class="odd">
+<td>Held-out test year</td>
+<td style="text-align: right;">2024</td>
+</tr>
+<tr class="even">
 <td>Final test MAE</td>
 <td style="text-align: right;">0.937</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Final test RMSE</td>
 <td style="text-align: right;">1.225</td>
 </tr>
-<tr class="odd">
-<td>MAE reduction</td>
+<tr class="even">
+<td>MAE reduction versus baseline</td>
 <td style="text-align: right;">10.1%</td>
 </tr>
-<tr class="even">
-<td>RMSE reduction</td>
+<tr class="odd">
+<td>RMSE reduction versus baseline</td>
 <td style="text-align: right;">21.3%</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Validation residual Moran’s I</td>
 <td style="text-align: right;">0.0256</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Moran’s I p-value</td>
 <td style="text-align: right;">0.136</td>
 </tr>
 </tbody>
 </table>
 </section>
+<section id="policy-and-priority-selection" class="level3">
+<h3 class="anchored" data-anchor-id="policy-and-priority-selection">Policy and Priority Selection</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Indicator</th>
+<th style="text-align: right;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Proposed number of priority tracts</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr class="even">
+<td>Share of city census tracts</td>
+<td style="text-align: right;">13%</td>
+</tr>
+<tr class="odd">
+<td>Tracts with three or more severe crashes in 2024</td>
+<td style="text-align: right;">53</td>
+</tr>
+<tr class="even">
+<td>High-crash tracts identified by Combined Poisson</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr class="odd">
+<td>High-crash tracts identified by Historical Baseline</td>
+<td style="text-align: right;">27</td>
+</tr>
+</tbody>
+</table>
+<p>The results demonstrate that improved count prediction does not necessarily translate into improved priority ranking.</p>
+</section>
+</section>
+<section id="policy-recommendations" class="level2">
+<h2 class="anchored" data-anchor-id="policy-recommendations">Policy Recommendations</h2>
+<ul>
+<li>Use the model as a screening tool for road safety audits and infrastructure investment.</li>
+<li>Combine model predictions with the Vision Zero High Injury Network and multi-year crash history.</li>
+<li>Reserve part of the annual capacity for census tracts that the model ranks low.</li>
+<li>Avoid using the model for automated enforcement decisions.</li>
+<li>Evaluate predictive performance and fairness annually.</li>
+<li>Maintain professional judgment and local safety assessments throughout the decision-making process.</li>
+</ul>
+</section>
+<section id="data-sources" class="level2">
+<h2 class="anchored" data-anchor-id="data-sources">Data Sources</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Application</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>OpenDataPhilly crash records, 2020-2024</td>
+<td>Severe crash counts and historical crash predictors</td>
+</tr>
+<tr class="even">
+<td>American Community Survey, 2015-2019 five-year estimates</td>
+<td>Demographic and socioeconomic characteristics</td>
+</tr>
+<tr class="odd">
+<td>2019 TIGER/Line census tract boundaries</td>
+<td>Geographic boundaries and spatial analysis</td>
+</tr>
+<tr class="even">
+<td>2019 TIGER/Line road network</td>
+<td>Road density and spatial characteristics</td>
+</tr>
+</tbody>
+</table>
+<p>Race and ethnicity variables are used for fairness assessment rather than as direct predictors in the selected model.</p>
+</section>
+<section id="limitations" class="level2">
+<h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
+<p>The model predicts reported severe crash counts rather than individual crash risk or crash rates per trip.</p>
+<p>Traffic-volume data are not included, and annual crash counts can vary substantially across census tracts.</p>
+<p>The model was evaluated using temporal validation within Philadelphia. Its ability to generalize to previously unseen geographic areas was not independently evaluated.</p>
+<p>The availability of all required data at the beginning of each prediction year has not been verified.</p>
+<p>Performance on the held-out 2024 dataset does not guarantee similar results in future years.</p>
+</section>
 <section id="reproducibility" class="level2">
 <h2 class="anchored" data-anchor-id="reproducibility">Reproducibility</h2>
-<p>The project repository includes analytical code, data preparation scripts, model inputs, and Quarto documents supporting the reproducibility of the analysis.</p>
+<p>The project repository contains Quarto documents, analytical code, processed model inputs, and supporting data.</p>
+<p>The analysis was developed using R, RStudio, and Quarto.</p>
+<p>For data preparation, model development, and fairness analysis, refer to the individual report sections and the repository README.</p>
 <p><a href="https://github.com/Alalajmi15/MUSA5080-Final-Project">View GitHub Repository</a></p>
 </section>
-<section id="team" class="level2">
-<h2 class="anchored" data-anchor-id="team">Team</h2>
+<section id="team-contributions" class="level2">
+<h2 class="anchored" data-anchor-id="team-contributions">Team Contributions</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Member</th>
+<th>Contribution</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lang Tao</td>
+<td>Data collection, cleaning, spatial joins, feature engineering, exploratory analysis, and maps</td>
+</tr>
+<tr class="even">
+<td>Alhaylam Alajmi</td>
+<td>Temporal validation, historical baseline, Poisson regression models, model comparison, residual maps, Moran’s I, and final model evaluation</td>
+</tr>
+<tr class="odd">
+<td>Rutong Chen</td>
+<td>Decision framing, threshold analysis, fairness analysis, Local Moran’s I, policy recommendations, limitations, executive summary, and presentation coordination</td>
+</tr>
+</tbody>
+</table>
+<p>AI tools were used to assist with code and text development. Each team member reviewed their work and can explain their contribution.</p>
+</section>
+<section id="academic-information" class="level2">
+<h2 class="anchored" data-anchor-id="academic-information">Academic Information</h2>
 <p><strong>University of Pennsylvania</strong></p>
 <p>Master of Urban Spatial Analytics</p>
 <p>MUSA 5080 - Statistical and Data Mining Methods</p>
