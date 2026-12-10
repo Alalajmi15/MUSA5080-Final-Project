@@ -1,0 +1,85 @@
+---
+title: "Predicting Severe Traffic Crashes in Philadelphia"
+subtitle: "MUSA 5080 - Final Project - Fall 2026"
+author:
+  - "Tao Lang"
+  - "Alhaylam Alajmi"
+  - "Rutong Chen"
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 2
+    toc-location: left
+    smooth-scroll: true
+    embed-resources: true
+---
+
+## Executive Summary
+
+Philadelphia can improve road safety planning by using predictive models to identify census tracts where higher numbers of severe traffic crashes are expected.
+
+This project evaluates five forecasting approaches across 384 census tracts using historical crash records, demographic characteristics, and spatial information.
+
+The selected Combined Poisson model reduced RMSE by 21.3% and MAE by 10.1% compared to the historical baseline on the held-out 2024 dataset.
+
+These findings suggest that predictive modeling can support more informed infrastructure investment and road safety prioritization. However, model predictions should complement, rather than replace, local safety assessments and professional judgment.
+
+## Project Overview
+
+The project is organized into three main components covering data preparation, predictive modeling, and policy analysis.
+
+### Part A - Data Preparation and Exploratory Analysis
+
+**Tao Lang**
+
+Data collection, cleaning, feature engineering, and exploratory spatial analysis.
+
+[View Part A](part_a.html)
+
+### Part B - Predictive Modeling and Validation
+
+**Alhaylam Alajmi**
+
+Poisson regression, temporal validation, model comparison, spatial residual analysis, and final model evaluation.
+
+[View Part B](part_b_modeling.html)
+
+### Part C - Policy Implications and Error Analysis
+
+**Rutong Chen**
+
+Policy implications, distribution of prediction errors, limitations, and recommended safeguards.
+
+## Key Findings
+
+| Indicator | Result |
+|---|---:|
+| Census tracts | 384 |
+| Forecasting approaches evaluated | 5 |
+| Selected model | Combined Poisson |
+| Final test year | 2024 |
+| Final test MAE | 0.937 |
+| Final test RMSE | 1.225 |
+| MAE reduction | 10.1% |
+| RMSE reduction | 21.3% |
+| Validation residual Moran's I | 0.0256 |
+| Moran's I p-value | 0.136 |
+
+## Reproducibility
+
+The project repository includes analytical code, data preparation scripts, model inputs, and Quarto documents supporting the reproducibility of the analysis.
+
+[View GitHub Repository](https://github.com/Alalajmi15/MUSA5080-Final-Project)
+
+## Team
+
+**University of Pennsylvania**
+
+Master of Urban Spatial Analytics
+
+MUSA 5080 - Statistical and Data Mining Methods
+
+Instructor: Professor Elizabeth Delmelle
+
+Fall 2026
