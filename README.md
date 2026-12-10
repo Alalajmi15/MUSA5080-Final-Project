@@ -10,7 +10,7 @@ A tract-level forecast of next year's severe traffic crashes (crashes with a dea
 
 | Part | Contents | Link |
 |---|---|---|
-| A | Data collection and cleaning, spatial joins, feature engineering, exploratory maps | *Coming soon* |
+| A | Data collection and cleaning, spatial joins, feature engineering, exploratory maps | [Part A: Data Preparation & Exploratory Analysis](https://alalajmi15.github.io/MUSA5080-Final-Project/part_a.html) |
 | B | Temporal validation, baseline and four Poisson models, model selection, 2024 held-out test | [Part B: Predictive Modeling & Validation](https://alalajmi15.github.io/MUSA5080-Final-Project/part_b_modeling.html) |
 | C | Decision framing, fairness and error analysis, Local Moran's I, policy recommendations, limitations | [Part C: Fairness, Policy & Communication](https://alalajmi15.github.io/MUSA5080-Final-Project/part_c_fairness_policy.html) |
 
@@ -40,21 +40,36 @@ Processed data is in `outputs/`. `outputs/heldout/test_outcomes_2024.csv` holds 
 
 ## Reproduce
 
-Requires R with `tidyverse`, `sf`, `spdep`, and `knitr`, plus [Quarto](https://quarto.org). From the repository root:
+Requires R with `tidyverse`, `sf`, `units`, `jsonlite`, `spdep`, and `knitr`, plus [Quarto](https://quarto.org). Run everything from the repository root. The raw public data is included in `data/raw/`, so no download or Census API key is needed.
 
 ```bash
+# Part A: rebuild outputs/ from the raw data, then check it (optional; outputs/ is already committed)
+Rscript analysis.R
+Rscript validate.R
+
+# Render the four pages
+quarto render part_a.qmd
 quarto render part_b_modeling.qmd
 quarto render part_c_fairness_policy.qmd
+quarto render index.qmd
 ```
 
-Both reports read only the files in `outputs/`, so they run offline. Part A's scripts (`download_data.R`, `analysis.R`, `validate.R`) rebuild `outputs/` from the raw public data and will be added with the Part A report.
+`download_data.R` re-downloads the raw files from OpenDataPhilly, the Census API and TIGER/Line. It is only needed if `data/raw/` is missing, and the ACS step needs your own `CENSUS_API_KEY` set in R's environment (never commit a key).
+
+Rerunning `analysis.R` reproduces the committed modeling files value for value; byte-level differences can appear from floating-point formatting on different machines.
 
 ## Repository structure
 
 ```
-outputs/                      processed panel, train/validation/test splits, tract geometry, audits
-outputs/heldout/              2024 labels for the one-time final test
-part_b_modeling.qmd / .html   Part B report
+index.qmd / .html                    project homepage and executive summary
+data/raw/                            raw public inputs (crashes, ACS 2019, TIGER/Line tracts and roads)
+download_data.R                      re-downloads data/raw/ from public sources
+analysis.R                           Part A: cleaning, spatial joins, features, splits, figures
+validate.R                           Part A: independent checks on the saved outputs
+outputs/                             processed panel, train/validation/test splits, tract geometry, audits, figures
+outputs/heldout/                     2024 labels for the one-time final test
+part_a.qmd / .html                   Part A report
+part_b_modeling.qmd / .html          Part B report
 part_c_fairness_policy.qmd / .html   Part C report
 ```
 
