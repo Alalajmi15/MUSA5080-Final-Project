@@ -6,6 +6,8 @@ A tract-level forecast of next year's severe traffic crashes (crashes with a dea
 
 ## Read the report
 
+**Full Project Website:** [View the Complete Project](https://alalajmi15.github.io/MUSA5080-Final-Project/)
+
 | Part | Contents | Link |
 |---|---|---|
 | A | Data collection and cleaning, spatial joins, feature engineering, exploratory maps | *Coming soon* |
